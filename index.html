@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warhammer 40K Unit Reference</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Personal tabletop reference</p>
+                <h1>40K Unit Reference</h1>
+            </div>
+            <div class="army-switcher">
+                <label for="armySelect">Active list</label>
+                <select id="armySelect"></select>
+            </div>
+        </header>
+
+        <main>
+            <section class="command-panel" aria-label="Army controls">
+                <div class="control-row">
+                    <button class="btn primary" id="newArmyBtn" type="button">New list</button>
+                    <button class="btn" id="addUnitBtn" type="button">Add unit</button>
+                    <button class="btn danger" id="deleteArmyBtn" type="button">Delete list</button>
+                </div>
+
+                <div class="army-fields">
+                    <label>
+                        List name
+                        <input id="armyNameInput" type="text" autocomplete="off" placeholder="My 2000pt list">
+                    </label>
+                    <label>
+                        Faction
+                        <input id="factionInput" type="text" autocomplete="off" placeholder="Faction">
+                    </label>
+                    <label>
+                        Detachment
+                        <input id="detachmentInput" type="text" autocomplete="off" placeholder="Detachment">
+                    </label>
+                </div>
+            </section>
+
+            <section class="import-panel" aria-label="Import and backup">
+                <details>
+                    <summary>Import NewRecruit text</summary>
+                    <div class="import-grid">
+                        <textarea id="rosterText" spellcheck="false" placeholder="Paste NewRecruit text export here"></textarea>
+                        <div class="import-actions">
+                            <label class="file-picker">
+                                <span>Load .txt</span>
+                                <input id="rosterFileInput" type="file" accept=".txt,text/plain">
+                            </label>
+                            <button class="btn primary" id="importRosterBtn" type="button">Import roster</button>
+                            <p id="importStatus" class="status-line" role="status"></p>
+                        </div>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Backup and restore</summary>
+                    <div class="backup-actions">
+                        <button class="btn" id="exportJsonBtn" type="button">Export JSON</button>
+                        <label class="file-picker">
+                            <span>Import JSON</span>
+                            <input id="jsonFileInput" type="file" accept=".json,application/json">
+                        </label>
+                        <button class="btn danger" id="clearLocalBtn" type="button">Clear local data</button>
+                    </div>
+                    <p id="backupStatus" class="status-line" role="status"></p>
+                </details>
+            </section>
+
+            <section class="toolbar" aria-label="Search and filters">
+                <label class="search-box">
+                    Search
+                    <input id="searchInput" type="search" autocomplete="off" placeholder="Unit, keyword, weapon, reminder">
+                </label>
+                <div class="phase-tabs" id="phaseTabs" aria-label="Phase filters"></div>
+                <div class="toolbar-actions">
+                    <button class="btn compact" id="expandAllBtn" type="button">Expand all</button>
+                    <button class="btn compact" id="collapseAllBtn" type="button">Collapse all</button>
+                    <button class="btn compact warning" id="resetFlagsBtn" type="button">Reset game flags</button>
+                </div>
+            </section>
+
+            <section class="summary-strip" aria-label="Army summary">
+                <div>
+                    <span id="unitCount">0</span>
+                    <small>units</small>
+                </div>
+                <div>
+                    <span id="visibleCount">0</span>
+                    <small>visible</small>
+                </div>
+                <div>
+                    <span id="usedCount">0</span>
+                    <small>used flags</small>
+                </div>
+            </section>
+
+            <section id="armyImportNotes" class="army-notes" hidden></section>
+            <section id="unitCards" class="unit-grid" aria-live="polite"></section>
+        </main>
+    </div>
+
+    <template id="emptyStateTemplate">
+        <article class="empty-state">
+            <h2>No units loaded</h2>
+            <p>Create a blank list or import a NewRecruit text export, then add your own reminder notes to each unit.</p>
+        </article>
+    </template>
+
+    <script src="script.js"></script>
+</body>
+</html>
